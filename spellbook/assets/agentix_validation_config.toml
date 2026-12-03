@@ -16,9 +16,16 @@
 #     select, so demisto-sdk itself never reads the list below. Only AG codes
 #     are taken; every other code comes from SDK_SELECTED_VALIDATIONS.
 #   - ignorable_errors is passed with --config-path, so a .pack-ignore entry
-#     can silence the codes listed. It is copied from demisto-sdk 1.39.13's
-#     default_config.toml, plus AG112 and AG117, which the SDK itself treats
-#     as ignorable.
+#     can silence the codes listed. It is copied from demisto-sdk's
+#     default_config.toml (the same in 1.39.13 and 1.39.15), plus AG112 and
+#     AG117, which the SDK itself treats as ignorable.
+#
+# Selected but inert under validate -i: AG101 (platform-only marketplaces),
+# AG103 (duplicate action arguments) and AG104 (agent visibility) run only on
+# files git reports as added, modified or renamed, which validate -i never
+# passes them. They stay selected so a git-based run (demisto/content CI)
+# still applies them. For prompt scripts spellbook makes AG101's check itself
+# (check_llm_script_marketplaces).
 #
 # Not selected:
 #   AG100  forbidden-content list, resolved against the remote content repo
@@ -27,7 +34,8 @@
 #   AG116  agent to action/skill dependencies, needs the content graph
 #
 # AG118 (every action needs an <ActionId>_test.yml beside it) is selected from
-# demisto-sdk 1.39.13 onwards; it did not exist in 1.39.5. DO104 is not
+# demisto-sdk 1.39.13 onwards; it did not exist in 1.39.5. 1.39.15 has the
+# same AG rules as 1.39.13, and dropped GR117 (duplicate action ids). DO104 is not
 # needed here any more: spellbook checks it natively (check_docker_images),
 # with prompt scripts exempt.
 #
